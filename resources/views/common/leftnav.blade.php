@@ -1,0 +1,87 @@
+<style>
+.sidebar{
+    width:250px;
+    height:100vh;
+    background:#ffffff;
+    position:fixed;
+    top:0;
+    left:0;
+    border-right:1px solid #e5e7eb;
+    box-shadow:0 2px 10px rgba(0,0,0,0.05);
+}
+
+.logo{
+    padding:25px;
+    font-size:32px;
+    font-weight:700;
+    color:#000;
+}
+
+.menu{
+    padding:10px;
+}
+
+.menu a{
+    display:block;
+    text-decoration:none;
+    color:#000;
+    padding:14px 18px;
+    margin-bottom:10px;
+    border-radius:12px;
+    font-size:16px;
+    font-weight:500;
+    transition:all .3s ease;
+}
+
+.menu a:hover{
+    background:#6c63ff;
+    color:#fff;
+}
+
+.menu a.active{
+    background:#6c63ff;
+    color:#fff;
+}
+</style>
+
+<div class="sidebar">
+
+    <div class="logo">
+        Admin Panel
+    </div>
+
+    <div class="menu">
+
+        <a href="{{ url('/dashboard') }}"
+           class="{{ request()->is('dashboard') ? 'active' : '' }}">
+            Dashboard
+        </a>
+
+        <a href="{{ url('/products/products-list') }}"
+           class="{{ request()->is('products') ? 'active' : '' }}">
+            Products
+        </a>
+
+        <a href="{{ url('/orders') }}">
+            Orders
+        </a>
+
+        <a href="{{ url('/customers') }}">
+            Customers
+        </a>
+
+        <a href="{{ url('/reports') }}">
+            Reports
+        </a>
+
+        <a href="{{ url('/settings') }}">
+            Settings
+        </a>
+
+        <a href="{{ url('/logout') }}">
+            Logout
+        </a>
+
+    </div>
+
+</div>
