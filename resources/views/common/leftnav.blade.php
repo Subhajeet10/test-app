@@ -6,6 +6,9 @@
     position:fixed;
     top:0;
     left:0;
+    z-index:1000;
+    overflow-y:auto;
+    box-sizing:border-box;
     border-right:1px solid #e5e7eb;
     box-shadow:0 2px 10px rgba(0,0,0,0.05);
 }
@@ -33,14 +36,28 @@
     transition:all .3s ease;
 }
 
-.menu a:hover{
+.menu a:hover,
+.menu a.active{
     background:#6c63ff;
     color:#fff;
 }
 
-.menu a.active{
-    background:#6c63ff;
-    color:#fff;
+/* Push page content to the right of the sidebar */
+.content{
+    margin-left:250px;
+    min-width:0;
+}
+
+@media (max-width: 768px){
+    .sidebar{
+        position:static;
+        width:100%;
+        height:auto;
+    }
+
+    .content{
+        margin-left:0;
+    }
 }
 </style>
 
@@ -57,24 +74,33 @@
             Dashboard
         </a>
 
+        <a href="{{ url('/users') }}"
+           class="{{ request()->is('users*') ? 'active' : '' }}">
+            Users
+        </a>
+
         <a href="{{ url('/products/products-list') }}"
-           class="{{ request()->is('products') ? 'active' : '' }}">
+           class="{{ request()->is('products*') ? 'active' : '' }}">
             Products
         </a>
 
-        <a href="{{ url('/orders') }}">
+        <a href="{{ url('/orders') }}"
+           class="{{ request()->is('orders*') ? 'active' : '' }}">
             Orders
         </a>
 
-        <a href="{{ url('/customers') }}">
+        <a href="{{ url('/customers') }}"
+           class="{{ request()->is('customers*') ? 'active' : '' }}">
             Customers
         </a>
 
-        <a href="{{ url('/reports') }}">
+        <a href="{{ url('/reports') }}"
+           class="{{ request()->is('reports*') ? 'active' : '' }}">
             Reports
         </a>
 
-        <a href="{{ url('/settings') }}">
+        <a href="{{ url('/settings') }}"
+           class="{{ request()->is('settings*') ? 'active' : '' }}">
             Settings
         </a>
 
