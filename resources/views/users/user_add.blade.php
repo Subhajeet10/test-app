@@ -1,18 +1,8 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Add user</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-</head>
-<body>
+@extends('layouts.app')
 
-@include('common.leftnav')
-@include('common.header', ['title' => 'Add user'])
+@section('title', 'Add user')
 
-<main class="content">
-
+@section('content')
     <div class="panel form-panel">
         <form action="{{ url('/users/add') }}" method="POST">
             @csrf
@@ -56,6 +46,4 @@
             </div>
         </form>
     </div>
-</main>
-</body>
-</html>
+@endsection

@@ -1,19 +1,12 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Users</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+@extends('layouts.app')
+
+@section('title', 'User management')
+
+@push('styles')
     <link href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css" rel="stylesheet">
-</head>
-<body>
+@endpush
 
-@include('common.leftnav')
-@include('common.header', ['title' => 'User management'])
-
-<main class="content">
-
+@section('content')
     <div class="panel">
         <a href="{{ url('/users/add') }}" class="btn btn-primary" id="addUserBtn">Add user</a>
 
@@ -52,8 +45,9 @@
             </table>
         </div>
     </div>
-</main>
+@endsection
 
+@push('scripts')
 <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 <script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
 <script src="https://cdn.datatables.net/1.13.8/js/dataTables.bootstrap5.min.js"></script>
@@ -73,5 +67,4 @@ $(function () {
     });
 });
 </script>
-</body>
-</html>
+@endpush
