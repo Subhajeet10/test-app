@@ -31,7 +31,7 @@ class CustomerController extends Controller
                 $customer->save();
             });
 
-            return redirect('/customers/customer-list')->with('success', 'Customer added.');
+            return redirect('/customers/customers-list')->with('success', 'Customer added.');
         }
 
         return view('customer.customer-add', ['customer' => new Customer]);
@@ -44,7 +44,7 @@ class CustomerController extends Controller
         if ($request->isMethod('post')) {
             $customer->update($this->validated($request, $customer->id));
 
-            return redirect('/customers/customer-list')->with('success', 'Customer updated.');
+            return redirect('/customers/customers-list')->with('success', 'Customer updated.');
         }
 
         return view('customer.customer-edit', compact('customer'));
@@ -54,7 +54,7 @@ class CustomerController extends Controller
     {
         Customer::findOrFail($id)->delete();
 
-        return redirect('/customers/customer-list')->with('success', 'Customer deleted.');
+        return redirect('/customers/customers-list')->with('success', 'Customer deleted.');
     }
 
     // Shared by add and edit
@@ -62,12 +62,15 @@ class CustomerController extends Controller
     {
         $data = $request->validate([
             // SKU must be unique; on edit, ignore the product being edited
-        'name'    => 'required|string|max:255',
-    'email'   => 'required|email',
+        'name'    => 'string|max:255',
+    'email'   => ['required', 'email', Rule::unique('customer', 'email')->ignore($id, 'id')],
+     Rule::unique('products', 'product_model')->ignore($id, 'Id'),
     'phone'   => 'required|digits:10',
     'status'  => 'sometimes|required|in:active,deactive',
     'address' => 'required|string|max:255',
-            ]);
+            ],[
+            'email.unique' => 'A customer with this email already exists.',
+        ]);
 
      
     

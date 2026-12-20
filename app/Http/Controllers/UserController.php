@@ -21,8 +21,8 @@ class UserController extends Controller
     {
         if ($request->isMethod('post')) {
             $data = $request->validate([
-                'name'       => 'required|string|max:255',
-                'email'      => 'required|email|max:255|unique:users,email',
+                'name'       => 'required|string|max:255',                
+                'email' => 'required|email|max:255|unique:users,email',
                 'admin_type' => 'required|in:Super Admin,Common Admin',
                 'password'   => 'required|string|min:8',
             ]);

@@ -61,7 +61,7 @@ class ProductController extends Controller
         $data = $request->validate([
             // SKU must be unique; on edit, ignore the product being edited
             'product_model'        => [
-                'required', 'string', 'max:255',
+                'string', 'max:255',
                 Rule::unique('products', 'product_model')->ignore($id, 'Id'),
             ],
             'product_price'        => 'required|numeric|min:0|max:99999999.99',

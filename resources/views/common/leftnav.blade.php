@@ -89,7 +89,7 @@
             Orders
         </a>
 
-        <a href="{{ url('/customers') }}"
+        <a href="{{ url('/customers/customers-list') }}"
            class="{{ request()->is('customers*') ? 'active' : '' }}">
             Customers
         </a>
@@ -99,14 +99,15 @@
             Reports
         </a>
 
-        <a href="{{ url('/settings') }}"
-           class="{{ request()->is('settings*') ? 'active' : '' }}">
-            Settings
+        <a href="{{ url('/activity-logs') }}"
+           class="{{ request()->is('activity-logs') ? 'active' : '' }}">
+            Activity Logs
         </a>
 
-        <a href="{{ url('/logout') }}">
-            Logout
-        </a>
+      <form action="{{ url('/logout') }}" method="POST">
+    @csrf
+    <a href="#" onclick="this.closest('form').submit(); return false;">Logout</a>
+</form>
 
     </div>
 

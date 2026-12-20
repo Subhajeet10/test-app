@@ -36,13 +36,10 @@
                         <td>{{ $customer->address }}</td>
                         <td>
                             <div class="actions">
-                                <a href="{{ url('/customers/customers-edit/'.$customer->Id) }}" class="btn btn-outline-primary btn-sm">Edit</a>
-                                <form action="{{ url('/customers/delete/'.$customer->Id) }}" method="POST"
-                                      onsubmit="return confirm('Delete this customer?')">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button type="submit" class="btn btn-outline-danger btn-sm">Delete</button>
-                                </form>
+                               <a href="{{ url('/customers/customers-edit/'.$customer->id) }}" class="btn btn-outline-primary btn-sm">Edit</a>
+<form action="{{ url('/customers/delete/'.$customer->id) }}" method="POST"
+      onsubmit="return confirm('Delete this customer?')"><button type="submit" class="btn btn-outline-danger btn-sm">Delete</button></form>
+                            
                             </div>
                         </td>
                     </tr>
