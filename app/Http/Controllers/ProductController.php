@@ -9,6 +9,7 @@ use Illuminate\Validation\Rule;
 
 class ProductController extends Controller
 {
+    
     public function Product_list()
     {
         $products = Product::all();

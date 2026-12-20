@@ -12,6 +12,9 @@ class ActivityLog extends Model
         'record_id', 'description', 'ip_address',
     ];
 
+    // Becomes true once a real data change has been logged in this request
+    public static bool $changed = false;
+
     // Log a change made to a model (product, customer, user...)
     public static function record(string $action, Model $model, array $fields = []): void
     {
@@ -22,13 +25,14 @@ class ActivityLog extends Model
             $text .= ' (changed: '.implode(', ', $fields).')';
         }
 
+        static::$changed = true;
         static::write($action, $name, $model->getKey(), $text);
     }
 
-    // Log something that is not a model change (login, logout)
-    public static function note(string $action, string $description): void
+    // Log something that is not a model change (login, logout, page visits)
+    public static function note(string $action, string $description, string $module = 'Auth'): void
     {
-        static::write($action, 'Auth', null, $description);
+        static::write($action, $module, null, $description);
     }
 
     private static function write(string $action, string $module, $recordId, string $text): void

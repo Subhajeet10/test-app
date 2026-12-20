@@ -11,6 +11,8 @@ class ActivityLog extends Model
         'user_id', 'user_name', 'action', 'module',
         'record_id', 'description', 'ip_address',
     ];
+        public static bool $changed = false;
+
 
     // Log a change made to a model (product, customer, user...)
     public static function record(string $action, Model $model, array $fields = []): void

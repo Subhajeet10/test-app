@@ -22,7 +22,13 @@
                         <td>{{ $log->created_at->format('d M Y, H:i') }}</td>
                         <td>{{ $log->user_name ?? 'System' }}</td>
                         <td>{{ $log->module }}</td>
-                        <td><span class="badge text-bg-light border">{{ $log->action }}</span></td>
+                        @php
+                            $color = match ($log->action) {
+                                'created' => 'success', 'updated' => 'primary', 'deleted' => 'danger',
+                                'visited' => 'secondary', 'no_change' => 'warning', default => 'dark',
+                            };
+                        @endphp
+                        <td><span class="badge text-bg-{{ $color }}">{{ str_replace('_', ' ', $log->action) }}</span></td>
                         <td>{{ $log->description }}</td>
                         <td>{{ $log->ip_address }}</td>
                     </tr>

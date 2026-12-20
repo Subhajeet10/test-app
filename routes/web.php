@@ -1,15 +1,13 @@
 <?php
 
-// Replace the contents of routes/web.php with this
-// (keep your own dashboard route where marked).
-
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CustomerController;
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\UserController;
+use App\Http\Middleware\LogPageVisits;
 use App\Models\ActivityLog;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\DashboardController;
 
 // Only for people who are NOT logged in
 Route::middleware('guest')->group(function () {
@@ -17,13 +15,13 @@ Route::middleware('guest')->group(function () {
     Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:5,1');
 });
 
-// Everything below needs a logged-in user; others are sent to /login
-Route::middleware('auth')->group(function () {
+// Everything below needs a logged-in user, and every visit is logged
+Route::middleware(['auth', LogPageVisits::class])->group(function () {
 
     Route::get('/', fn () => redirect('/dashboard'));
     Route::post('/logout', [AuthController::class, 'logout']);
 
-  
+    Route::get('/dashboard', [DashboardController::class, 'index']);
 
     // Users
     Route::get('/users', [UserController::class, 'user_list']);
@@ -44,9 +42,7 @@ Route::middleware('auth')->group(function () {
     Route::delete('/customers/delete/{id}', [CustomerController::class, 'customer_delete']);
 
     // Activity log
-   Route::get('/activity-logs', fn () => view('log.activity-logs', [
-    'logs' => ActivityLog::latest()->limit(200)->get(),
-]));
-
-    Route::get('/dashboard', [DashboardController::class, 'index']);
+    Route::get('/activity-logs', fn () => view('log.activity-logs', [
+        'logs' => ActivityLog::latest()->limit(200)->get(),
+    ]));
 });

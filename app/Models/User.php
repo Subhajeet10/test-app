@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use App\Models\Concerns\LogsActivity;
 
 #[Fillable([
     'admin_id',
@@ -20,6 +21,8 @@ use Illuminate\Notifications\Notifiable;
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {
+      
+
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
 
@@ -28,6 +31,10 @@ class User extends Authenticatable
      *
      * @return array<string, string>
      */
+
+      use LogsActivity;
+
+
     protected function casts(): array
     {
         return [

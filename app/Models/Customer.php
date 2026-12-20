@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
+use App\Models\Concerns\LogsActivity;
 
 #[Fillable([
     'customer_id',
@@ -14,9 +15,11 @@ use Illuminate\Database\Eloquent\Model;
     'status',
     'updated_by',
 ])]
+
 class Customer extends Model
 {
-    
+    use LogsActivity;
+
     protected $table = 'customer';
     
  
