@@ -1,152 +1,242 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ $title }}</title>
+@extends('layouts.app')
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+@section('title', 'Dashboard')
 
-    <style>
-        body{
-            background:#f5f7fb;
-            font-family: Arial, sans-serif;
-        }
+@push('styles')
+<style>
+    .hero{
+        display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:16px;
+        background:linear-gradient(120deg,#6c63ff 0%,#8f7bff 55%,#b79cff 100%);
+        color:#fff; border-radius:16px; padding:28px 32px; margin-bottom:24px;
+    }
+    .hero h2{margin:0 0 4px; font-size:26px; font-weight:700;}
+    .hero p{margin:0; opacity:.9;}
+    .hero-date{background:rgba(255,255,255,.18); padding:10px 16px; border-radius:12px; font-weight:500;}
 
-        .content{
-            margin-left:270px;
-            padding:30px;
-        }
+    .stat-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:18px; margin-bottom:24px;}
+    .stat{
+        display:flex; align-items:center; gap:16px; text-decoration:none; color:inherit;
+        background:#fff; border:1px solid #e5e7eb; border-radius:14px; padding:20px;
+        transition:transform .15s ease, box-shadow .15s ease;
+    }
+    a.stat:hover{transform:translateY(-3px); box-shadow:0 8px 22px rgba(108,99,255,.14); color:inherit;}
+    .stat-icon{width:52px; height:52px; border-radius:14px; display:grid; place-items:center; flex:none;}
+    .stat-icon svg{width:26px; height:26px;}
+    .stat-label{font-size:13px; color:#6b7280; margin:0;}
+    .stat-value{font-size:28px; font-weight:700; line-height:1.15; margin:2px 0 0;}
+    .stat-sub{font-size:12px; color:#6b7280; margin:2px 0 0;}
+    .c-violet{background:#efedff; color:#6c63ff;}
+    .c-green{background:#e3f6ec; color:#1a9d5c;}
+    .c-orange{background:#fff1e0; color:#e8870e;}
+    .c-blue{background:#e4f1ff; color:#2b7de9;}
+    .stat.soon{border-style:dashed; background:#fafafe;}
 
-        .topbar{
-            background:#fff;
-            border-radius:15px;
-            padding:15px 25px;
-            margin-bottom:30px;
-        }
+    .grid-2{display:grid; grid-template-columns:repeat(auto-fit,minmax(340px,1fr)); gap:18px; margin-bottom:24px;}
+    .card-box{background:#fff; border:1px solid #e5e7eb; border-radius:14px; padding:22px; min-width:0;}
+    .card-head{display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;}
+    .card-head h3{font-size:17px; font-weight:700; margin:0;}
+    .card-head a{font-size:13px; color:#6c63ff; text-decoration:none; font-weight:600;}
+    .chart-box{position:relative; height:260px;}
 
-        .search-box{
-            width:320px;
-        }
+    .mini-table{width:100%; border-collapse:collapse; font-size:14px;}
+    .mini-table th{color:#6b7280; font-weight:600; font-size:12px; text-transform:uppercase; letter-spacing:.04em; padding:8px 6px; text-align:left;}
+    .mini-table td{padding:11px 6px; border-top:1px solid #f0f1f4;}
+    .pill{display:inline-block; padding:3px 10px; border-radius:20px; font-size:12px; font-weight:600;}
+    .pill.active{background:#e3f6ec; color:#1a9d5c;}
+    .pill.deactive{background:#f1f2f5; color:#6b7280;}
 
-        .stats-card{
-            border:none;
-            border-radius:15px;
-            padding:20px;
-            color:#fff;
-        }
+    .feed{list-style:none; margin:0; padding:0;}
+    .feed li{display:flex; gap:12px; padding:11px 0; border-top:1px solid #f0f1f4; align-items:flex-start;}
+    .feed li:first-child{border-top:0;}
+    .dot{width:10px; height:10px; border-radius:50%; margin-top:6px; flex:none; background:#9ca3af;}
+    .dot.created{background:#1a9d5c;} .dot.updated{background:#2b7de9;} .dot.deleted{background:#e5484d;}
+    .dot.login,.dot.logout{background:#111827;} .dot.no_change{background:#e8870e;}
+    .feed-text{margin:0; font-size:14px;}
+    .feed-time{margin:0; font-size:12px; color:#9ca3af;}
+    .empty{color:#9ca3af; text-align:center; padding:24px 0; margin:0;}
+</style>
+@endpush
 
-        .chart-box{
-            background:#fff;
-            border-radius:15px;
-            padding:20px;
-            min-height:300px;
-            box-shadow:0 2px 10px rgba(0,0,0,.08);
-        }
-    </style>
-</head>
+@section('content')
 
-<body>
-
-    {{-- Include Left Navigation --}}
-    @include('common.leftnav')
-
-    <div class="content">
-
-        <div class="topbar d-flex justify-content-between align-items-center">
-            <h2>{{ $title }}</h2>
-
-            <input
-                type="text"
-                class="form-control search-box"
-                placeholder="Search here..."
-            >
+    <div class="hero">
+        <div>
+            <h2>Welcome back, {{ $userName }}</h2>
+            <p>Here is what is happening in your store today.</p>
         </div>
-
-        <div class="row g-4">
-
-            <div class="col-md-3">
-                <div class="stats-card bg-primary">
-                    <h6>Total Sales</h6>
-                    <h2>₹50,000</h2>
-                </div>
-            </div>
-
-            <div class="col-md-3">
-                <div class="stats-card bg-success">
-                    <h6>Total Orders</h6>
-                    <h2>300</h2>
-                </div>
-            </div>
-
-            <div class="col-md-3">
-                <div class="stats-card bg-warning">
-                    <h6>Products</h6>
-                    <h2>150</h2>
-                </div>
-            </div>
-
-            <div class="col-md-3">
-                <div class="stats-card bg-danger">
-                    <h6>Customers</h6>
-                    <h2>85</h2>
-                </div>
-            </div>
-
-        </div>
-
-        <div class="row mt-4">
-
-            <div class="col-md-8">
-                <div class="chart-box">
-                    <h4 class="mb-4">Sales Overview</h4>
-
-                    <canvas id="salesChart"></canvas>
-                </div>
-            </div>
-
-            <div class="col-md-4">
-
-                <div class="chart-box mb-3">
-                    <h4>Revenue</h4>
-
-                    <h1 class="text-success">
-                        ₹1,25,000
-                    </h1>
-                </div>
-
-                <div class="chart-box">
-                    <h4>Top Products</h4>
-
-                    <ul>
-                        <li>iPhone 15</li>
-                        <li>Samsung S24</li>
-                        <li>OnePlus 13</li>
-                        <li>Realme GT</li>
-                    </ul>
-                </div>
-
-            </div>
-
-        </div>
-
+        <div class="hero-date">{{ now()->format('l, d F Y') }}</div>
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <div class="stat-grid">
+        <a class="stat" href="{{ url('/admin/products/products-list') }}">
+            <span class="stat-icon c-violet">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg>
+            </span>
+            <span>
+                <p class="stat-label">Total products</p>
+                <p class="stat-value">{{ number_format($stats['products']) }}</p>
+                <p class="stat-sub">In your catalogue</p>
+            </span>
+        </a>
 
-    <script>
-        new Chart(document.getElementById('salesChart'), {
-            type: 'bar',
-            data: {
-                labels: ['Jan','Feb','Mar','Apr','May','Jun'],
-                datasets: [{
-                    label: 'Sales',
-                    data: [12,19,8,15,25,20],
-                    backgroundColor: '#6c63ff'
-                }]
-            }
-        });
-    </script>
+        <a class="stat" href="{{ url('/admin/customers/customers-list') }}">
+            <span class="stat-icon c-green">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.5a3.5 3.5 0 010 7"/><path d="M18 14.3c2 .7 3.5 2.6 3.5 5.7"/></svg>
+            </span>
+            <span>
+                <p class="stat-label">Customers</p>
+                <p class="stat-value">{{ number_format($stats['customers']) }}</p>
+                <p class="stat-sub">{{ $stats['active'] }} active, {{ $stats['inactive'] }} inactive</p>
+            </span>
+        </a>
 
-</body>
-</html>
+        <a class="stat" href="{{ url('/admin/users') }}">
+            <span class="stat-icon c-blue">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg>
+            </span>
+            <span>
+                <p class="stat-label">Admin users</p>
+                <p class="stat-value">{{ number_format($stats['admins']) }}</p>
+                <p class="stat-sub">Can sign in to this panel</p>
+            </span>
+        </a>
+
+        <a class="stat" href="{{ url('/admin/activity-logs') }}">
+            <span class="stat-icon c-orange">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>
+            </span>
+            <span>
+                <p class="stat-label">Activity today</p>
+                <p class="stat-value">{{ number_format($stats['today']) }}</p>
+                <p class="stat-sub">Actions by admins</p>
+            </span>
+        </a>
+
+        <div class="stat soon">
+            <span class="stat-icon c-violet">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6L5 3H2"/><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></svg>
+            </span>
+            <span>
+                <p class="stat-label">Orders and revenue</p>
+                <p class="stat-value">Soon</p>
+                <p class="stat-sub">Appears once Orders is built</p>
+            </span>
+        </div>
+    </div>
+
+    <div class="grid-2">
+        <div class="card-box">
+            <div class="card-head"><h3>Admin activity, last 7 days</h3></div>
+            <div class="chart-box"><canvas id="activityChart"></canvas></div>
+        </div>
+
+        <div class="card-box">
+            <div class="card-head"><h3>Customers by status</h3></div>
+            <div class="chart-box"><canvas id="statusChart"></canvas></div>
+        </div>
+    </div>
+
+    <div class="grid-2">
+        <div class="card-box">
+            <div class="card-head">
+                <h3>Latest products</h3>
+                <a href="{{ url('/admin/products/products-list') }}">View all</a>
+            </div>
+            <div class="table-responsive">
+                <table class="mini-table">
+                    <thead><tr><th>Model</th><th>Selling price</th><th>Actual price</th></tr></thead>
+                    <tbody>
+                        @forelse($latestProducts as $product)
+                            <tr>
+                                <td>{{ $product->product_model }}</td>
+                                <td>{{ number_format($product->product_price, 2) }}</td>
+                                <td>{{ number_format($product->product_actual_price, 2) }}</td>
+                            </tr>
+                        @empty
+                            <tr><td colspan="3" class="empty">No products yet.</td></tr>
+                        @endforelse
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="card-box">
+            <div class="card-head">
+                <h3>Latest customers</h3>
+                <a href="{{ url('/admin/customers/customers-list') }}">View all</a>
+            </div>
+            <div class="table-responsive">
+                <table class="mini-table">
+                    <thead><tr><th>Name</th><th>Email</th><th>Status</th></tr></thead>
+                    <tbody>
+                        @forelse($latestCustomers as $customer)
+                            <tr>
+                                <td>{{ $customer->name }}</td>
+                                <td>{{ $customer->email }}</td>
+                                <td><span class="pill {{ $customer->status }}">{{ ucfirst($customer->status) }}</span></td>
+                            </tr>
+                        @empty
+                            <tr><td colspan="3" class="empty">No customers yet.</td></tr>
+                        @endforelse
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="card-box">
+        <div class="card-head">
+            <h3>Recent activity</h3>
+            <a href="{{ url('/admin/activity-logs') }}">View all</a>
+        </div>
+        @if($recentActivity->isEmpty())
+            <p class="empty">No activity yet.</p>
+        @else
+            <ul class="feed">
+                @foreach($recentActivity as $log)
+                    <li>
+                        <span class="dot {{ $log->action }}"></span>
+                        <div>
+                            <p class="feed-text"><strong>{{ $log->user_name ?? 'System' }}</strong>: {{ $log->description }}</p>
+                            <p class="feed-time">{{ $log->created_at->diffForHumans() }}</p>
+                        </div>
+                    </li>
+                @endforeach
+            </ul>
+        @endif
+    </div>
+
+@endsection
+
+@push('scripts')
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+new Chart(document.getElementById('activityChart'), {
+    type: 'bar',
+    data: {
+        labels: @json($chartLabels),
+        datasets: [{
+            label: 'Actions',
+            data: @json($chartValues),
+            backgroundColor: '#6c63ff',
+            borderRadius: 8,
+            maxBarThickness: 36
+        }]
+    },
+    options: {
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: { y: { beginAtZero: true, ticks: { precision: 0 } }, x: { grid: { display: false } } }
+    }
+});
+
+new Chart(document.getElementById('statusChart'), {
+    type: 'doughnut',
+    data: {
+        labels: ['Active', 'Inactive'],
+        datasets: [{ data: [{{ $stats['active'] }}, {{ $stats['inactive'] }}], backgroundColor: ['#1a9d5c', '#d1d5db'], borderWidth: 0 }]
+    },
+    options: { maintainAspectRatio: false, cutout: '68%', plugins: { legend: { position: 'bottom' } } }
+});
+</script>
+@endpush

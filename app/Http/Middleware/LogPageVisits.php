@@ -15,7 +15,7 @@ class LogPageVisits
         $response = $next($request);
 
         // Only track logged-in users, and skip logout and the log page itself
-        if (! Auth::check() || $request->ajax() || $request->is('logout', 'activity-logs')) {
+        if (! Auth::check() || $request->ajax() || $request->is('admin/logout', 'admin/activity-logs')) {
             return $response;
         }
 
@@ -45,6 +45,12 @@ class LogPageVisits
     private function describe(Request $request): array
     {
         $segments = $request->segments();
+
+        // Ignore the "admin" prefix when naming the module
+        if (($segments[0] ?? '') === 'admin') {
+            array_shift($segments);
+        }
+
         $module   = Str::headline($segments[0] ?? 'Dashboard');
         $last     = $segments[1] ?? $segments[0] ?? '';
 
