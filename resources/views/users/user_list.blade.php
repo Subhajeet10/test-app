@@ -8,7 +8,7 @@
 
 @section('content')
     <div class="panel">
-        <a href="{{ url('/users/add') }}" class="btn btn-primary" id="addUserBtn">Add user</a>
+        <a href="{{ url('admin/users/add') }}" class="btn btn-primary" id="addUserBtn">Add user</a>
 
         <div class="table-responsive">
             <table class="table table-hover w-100" id="usersTable">
@@ -32,7 +32,7 @@
                         <td><span class="badge text-bg-light border">{{ $user->admin_type }}</span></td>
                         <td>
                             <div class="actions">
-                                <a href="{{ url('/users/edit/'.$user->id) }}" class="btn btn-outline-primary btn-sm"
+                                <a href="{{ url('admin/users/edit/'.$user->id) }}" class="btn btn-outline-primary btn-sm"
                                    aria-label="Edit {{ $user->name }}">Edit</a>
                                 <a href="{{ url('/users/delete/'.$user->id) }}" class="btn btn-outline-danger btn-sm"
                                    aria-label="Delete {{ $user->name }}" data-name="{{ $user->name }}"

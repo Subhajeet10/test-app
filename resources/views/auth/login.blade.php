@@ -16,7 +16,7 @@
         <h1 class="h3 fw-bold mb-1">Admin Panel</h1>
         <p class="text-muted mb-4">Sign in to continue.</p>
 
-        <form action="{{ url('/login') }}" method="POST">
+        <form action="{{ url('admin/login') }}" method="POST">
             @csrf
 
             <div class="mb-3">

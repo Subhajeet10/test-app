@@ -12,7 +12,7 @@
     @endif
 
     <div class="panel">
-        <a href="{{ url('/customers/customers-add') }}" class="btn btn-primary" id="addBtn">Add customer</a>
+        <a href="{{ url('admin/customers/customers-add') }}" class="btn btn-primary" id="addBtn">Add customer</a>
 
         <div class="table-responsive">
             <table class="table table-hover w-100" id="customersTable">
@@ -36,8 +36,8 @@
                         <td>{{ $customer->address }}</td>
                         <td>
                             <div class="actions">
-                               <a href="{{ url('/customers/customers-edit/'.$customer->id) }}" class="btn btn-outline-primary btn-sm">Edit</a>
-<form action="{{ url('/customers/delete/'.$customer->id) }}" method="POST"
+                               <a href="{{ url('admin/customers/customers-edit/'.$customer->id) }}" class="btn btn-outline-primary btn-sm">Edit</a>
+<form action="{{ url('customers/delete/'.$customer->id) }}" method="POST"
       onsubmit="return confirm('Delete this customer?')"><button type="submit" class="btn btn-outline-danger btn-sm">Delete</button></form>
                             
                             </div>

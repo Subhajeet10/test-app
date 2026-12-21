@@ -1,7 +1,6 @@
 <?php
 
 namespace App\Models;
-
 use App\Models\Concerns\LogsActivity;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
@@ -14,12 +13,13 @@ use Illuminate\Database\Eloquent\Model;
     'product_description',
     'product_description2',
     'product_feature',
+    'status',
     'updated_by',
 ])]
 class Product extends Model
 {
-    use LogsActivity;
-
+    // Table name
+     use LogsActivity;
     protected $table = 'products';
 
     protected $primaryKey = 'Id';

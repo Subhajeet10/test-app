@@ -12,7 +12,7 @@
     @endif
 
     <div class="panel">
-        <a href="{{ url('/products/products-add') }}" class="btn btn-primary" id="addBtn">Add product</a>
+        <a href="{{ url('admin/products/products-add') }}" class="btn btn-primary" id="addBtn">Add product</a>
 
         <div class="table-responsive">
             <table class="table table-hover w-100" id="productsTable">
@@ -23,6 +23,7 @@
                         <th>Selling price</th>
                         <th>Actual price</th>
                         <th>Description</th>
+                        <th>Status</th>
                         <th>Actions</th>
                     </tr>
                 </thead>
@@ -35,9 +36,16 @@
                         <td>{{ $product->product_actual_price }}</td>
                         <td>{{ $product->product_description }}</td>
                         <td>
+    @if($product->status === 'active')
+        <span class="badge rounded-pill text-bg-success px-3 py-2">● Active</span>
+    @else
+        <span class="badge rounded-pill text-bg-danger px-3 py-2">● Deactive</span>
+    @endif
+</td>
+                        <td>
                             <div class="actions">
-                                <a href="{{ url('/products/products-edit/'.$product->Id) }}" class="btn btn-outline-primary btn-sm">Edit</a>
-                                <form action="{{ url('/products/delete/'.$product->Id) }}" method="POST"
+                                <a href="{{ url('admin/products/products-edit/'.$product->Id) }}" class="btn btn-outline-primary btn-sm">Edit</a>
+                                <form action="{{ url('products/delete/'.$product->Id) }}" method="POST"
                                       onsubmit="return confirm('Delete this product?')">
                                     @csrf
                                     @method('DELETE')

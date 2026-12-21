@@ -4,7 +4,7 @@
 
 @section('content')
     <div class="panel form-panel">
-        <form action="{{ url('/products/products-add') }}" method="POST">
+        <form action="{{ url('admin/products/products-add') }}" method="POST">
             @csrf
             <div class="row g-3">
                 <div class="col-12">
@@ -37,6 +37,16 @@
                            class="form-control @error('product_description2') is-invalid @enderror" required>
                     @error('product_description2') <div class="invalid-feedback">{{ $message }}</div> @enderror
                 </div>
+            <div class="col-md-6">
+                <label for="status" class="form-label">Status</label>
+                <select id="status" name="status"
+                        class="form-select @error('status') is-invalid @enderror" required>
+                    @foreach(['active' => 'Active', 'deactive' => 'Deactive'] as $value => $label)
+                        <option value="{{ $value }}" @selected(old('status', $product->status ?? 'deactive') == $value)>{{ $label }}</option>
+                    @endforeach
+                </select>
+                @error('status') <div class="invalid-feedback">{{ $message }}</div> @enderror
+            </div>
                 <div class="col-12">
                     <label for="product_feature" class="form-label">Features (one per line)</label>
                     <textarea id="product_feature" name="product_feature" rows="4"
@@ -48,7 +58,7 @@
 
             <div class="d-flex gap-2 mt-4">
                 <button type="submit" class="btn btn-primary">Add product</button>
-                <a href="{{ url('/products/products-list') }}" class="btn btn-outline-secondary">Cancel</a>
+                <a href="{{ url('admin/products/products-list') }}" class="btn btn-outline-secondary">Cancel</a>
             </div>
         </form>
     </div>

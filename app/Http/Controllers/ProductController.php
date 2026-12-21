@@ -9,7 +9,6 @@ use Illuminate\Validation\Rule;
 
 class ProductController extends Controller
 {
-    
     public function Product_list()
     {
         $products = Product::all();
@@ -30,7 +29,7 @@ class ProductController extends Controller
                 $product->save();
             });
 
-            return redirect('/products/products-list')->with('success', 'Product added.');
+            return redirect('/admin/products/products-list')->with('success', 'Product added.');
         }
 
         return view('product.product-add', ['product' => new Product]);
@@ -43,7 +42,7 @@ class ProductController extends Controller
         if ($request->isMethod('post')) {
             $product->update($this->validated($request, $product->Id));
 
-            return redirect('/products/products-list')->with('success', 'Product updated.');
+            return redirect('/admin/products/products-list')->with('success', 'Product updated.');
         }
 
         return view('product.product-edit', compact('product'));
@@ -53,7 +52,7 @@ class ProductController extends Controller
     {
         Product::findOrFail($id)->delete();
 
-        return redirect('/products/products-list')->with('success', 'Product deleted.');
+        return redirect('/admin/products/products-list')->with('success', 'Product deleted.');
     }
 
     // Shared by add and edit
@@ -62,7 +61,7 @@ class ProductController extends Controller
         $data = $request->validate([
             // SKU must be unique; on edit, ignore the product being edited
             'product_model'        => [
-                'string', 'max:255',
+                'required', 'string', 'max:255',
                 Rule::unique('products', 'product_model')->ignore($id, 'Id'),
             ],
             'product_price'        => 'required|numeric|min:0|max:99999999.99',
@@ -70,6 +69,7 @@ class ProductController extends Controller
             'product_description'  => 'required|string|max:255',
             'product_description2' => 'required|string|max:255',
             'product_feature'      => 'required|string',
+            'status'               => 'required|in:active,deactive',
         ], [
             'product_model.unique' => 'A product with this SKU already exists.',
         ]);
