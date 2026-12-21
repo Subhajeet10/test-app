@@ -31,6 +31,7 @@
     .c-blue{background:#e4f1ff; color:#2b7de9;}
     .stat.soon{border-style:dashed; background:#fafafe;}
 
+    .grid-3{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:18px; margin-bottom:24px;}
     .grid-2{display:grid; grid-template-columns:repeat(auto-fit,minmax(340px,1fr)); gap:18px; margin-bottom:24px;}
     .card-box{background:#fff; border:1px solid #e5e7eb; border-radius:14px; padding:22px; min-width:0;}
     .card-head{display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;}
@@ -43,7 +44,7 @@
     .mini-table td{padding:11px 6px; border-top:1px solid #f0f1f4;}
     .pill{display:inline-block; padding:3px 10px; border-radius:20px; font-size:12px; font-weight:600;}
     .pill.active{background:#e3f6ec; color:#1a9d5c;}
-    .pill.deactive{background:#f1f2f5; color:#6b7280;}
+    .pill.deactive{background:#fde8e8; color:#d92d20;}
 
     .feed{list-style:none; margin:0; padding:0;}
     .feed li{display:flex; gap:12px; padding:11px 0; border-top:1px solid #f0f1f4; align-items:flex-start;}
@@ -75,7 +76,7 @@
             <span>
                 <p class="stat-label">Total products</p>
                 <p class="stat-value">{{ number_format($stats['products']) }}</p>
-                <p class="stat-sub">In your catalogue</p>
+                <p class="stat-sub">{{ $stats['products_active'] }} active, {{ $stats['products_inactive'] }} deactive</p>
             </span>
         </a>
 
@@ -86,7 +87,7 @@
             <span>
                 <p class="stat-label">Customers</p>
                 <p class="stat-value">{{ number_format($stats['customers']) }}</p>
-                <p class="stat-sub">{{ $stats['active'] }} active, {{ $stats['inactive'] }} inactive</p>
+                <p class="stat-sub">{{ $stats['active'] }} active, {{ $stats['inactive'] }} deactive</p>
             </span>
         </a>
 
@@ -97,7 +98,7 @@
             <span>
                 <p class="stat-label">Admin users</p>
                 <p class="stat-value">{{ number_format($stats['admins']) }}</p>
-                <p class="stat-sub">Can sign in to this panel</p>
+                <p class="stat-sub">{{ $stats['super_admins'] }} super, {{ $stats['common_admins'] }} common</p>
             </span>
         </a>
 
@@ -109,6 +110,28 @@
                 <p class="stat-label">Activity today</p>
                 <p class="stat-value">{{ number_format($stats['today']) }}</p>
                 <p class="stat-sub">Actions by admins</p>
+            </span>
+        </a>
+
+        <a class="stat" href="{{ url('/admin/customers/customers-list') }}">
+            <span class="stat-icon c-blue">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="8" r="3.5"/><path d="M3 20c0-3.6 3-6 7-6s7 2.4 7 6"/><path d="M19 8v6M16 11h6"/></svg>
+            </span>
+            <span>
+                <p class="stat-label">New customers</p>
+                <p class="stat-value">{{ number_format($stats['new_this_month']) }}</p>
+                <p class="stat-sub">Joined this month</p>
+            </span>
+        </a>
+
+        <a class="stat" href="{{ url('/admin/products/products-list') }}">
+            <span class="stat-icon c-green">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M17 6.5c0-1.9-2.2-3-5-3s-5 1.1-5 3 2 2.8 5 3.5 5 1.6 5 3.5-2.2 3-5 3-5-1.1-5-3"/></svg>
+            </span>
+            <span>
+                <p class="stat-label">Average price</p>
+                <p class="stat-value">{{ number_format($stats['avg_price'], 2) }}</p>
+                <p class="stat-sub">Across all products</p>
             </span>
         </a>
 
@@ -131,8 +154,25 @@
         </div>
 
         <div class="card-box">
+            <div class="card-head"><h3>New customers, last 6 months</h3></div>
+            <div class="chart-box"><canvas id="monthChart"></canvas></div>
+        </div>
+    </div>
+
+    <div class="grid-3">
+        <div class="card-box">
+            <div class="card-head"><h3>Products by status</h3></div>
+            <div class="chart-box"><canvas id="productStatusChart"></canvas></div>
+        </div>
+
+        <div class="card-box">
             <div class="card-head"><h3>Customers by status</h3></div>
             <div class="chart-box"><canvas id="statusChart"></canvas></div>
+        </div>
+
+        <div class="card-box">
+            <div class="card-head"><h3>Admin users by type</h3></div>
+            <div class="chart-box"><canvas id="adminChart"></canvas></div>
         </div>
     </div>
 
@@ -144,16 +184,17 @@
             </div>
             <div class="table-responsive">
                 <table class="mini-table">
-                    <thead><tr><th>Model</th><th>Selling price</th><th>Actual price</th></tr></thead>
+                    <thead><tr><th>Model</th><th>Selling price</th><th>Actual price</th><th>Status</th></tr></thead>
                     <tbody>
                         @forelse($latestProducts as $product)
                             <tr>
                                 <td>{{ $product->product_model }}</td>
                                 <td>{{ number_format($product->product_price, 2) }}</td>
                                 <td>{{ number_format($product->product_actual_price, 2) }}</td>
+                                <td><span class="pill {{ $product->status }}">{{ ucfirst($product->status) }}</span></td>
                             </tr>
                         @empty
-                            <tr><td colspan="3" class="empty">No products yet.</td></tr>
+                            <tr><td colspan="4" class="empty">No products yet.</td></tr>
                         @endforelse
                     </tbody>
                 </table>
@@ -230,13 +271,42 @@ new Chart(document.getElementById('activityChart'), {
     }
 });
 
-new Chart(document.getElementById('statusChart'), {
-    type: 'doughnut',
+new Chart(document.getElementById('monthChart'), {
+    type: 'line',
     data: {
-        labels: ['Active', 'Inactive'],
-        datasets: [{ data: [{{ $stats['active'] }}, {{ $stats['inactive'] }}], backgroundColor: ['#1a9d5c', '#d1d5db'], borderWidth: 0 }]
+        labels: @json($monthLabels),
+        datasets: [{
+            label: 'New customers',
+            data: @json($monthValues),
+            borderColor: '#1a9d5c',
+            backgroundColor: 'rgba(26,157,92,.12)',
+            fill: true,
+            tension: .35,
+            pointRadius: 4
+        }]
     },
-    options: { maintainAspectRatio: false, cutout: '68%', plugins: { legend: { position: 'bottom' } } }
+    options: {
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: { y: { beginAtZero: true, ticks: { precision: 0 } }, x: { grid: { display: false } } }
+    }
 });
+
+function donut(id, labels, data, colors) {
+    new Chart(document.getElementById(id), {
+        type: 'doughnut',
+        data: { labels: labels, datasets: [{ data: data, backgroundColor: colors, borderWidth: 0 }] },
+        options: { maintainAspectRatio: false, cutout: '68%', plugins: { legend: { position: 'bottom' } } }
+    });
+}
+
+donut('productStatusChart', ['Active', 'Deactive'],
+      [{{ $stats['products_active'] }}, {{ $stats['products_inactive'] }}], ['#1a9d5c', '#e5484d']);
+
+donut('statusChart', ['Active', 'Deactive'],
+      [{{ $stats['active'] }}, {{ $stats['inactive'] }}], ['#1a9d5c', '#e5484d']);
+
+donut('adminChart', ['Super Admin', 'Common Admin'],
+      [{{ $stats['super_admins'] }}, {{ $stats['common_admins'] }}], ['#6c63ff', '#b79cff']);
 </script>
 @endpush
